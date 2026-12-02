@@ -14,6 +14,7 @@ WAR.console_log = 0
 -- Set to 1 to connect to the beta relay (port 7778) instead of the live server.
 WAR.beta_test = 1
 
+
 function WAR.log(...)
     if WAR.console_log == 1 then print(...) end
 end

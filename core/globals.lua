@@ -537,6 +537,15 @@ WAR.MODCOMPAT = {
     _state    = {},   -- last received data per mod_id, readable via WAR.MODCOMPAT.get()
 }
 
+-- Icon atlases
+for _, image in ipairs(NFS.getDirectoryItems(WAR.ROOT .. "/assets/1x/icons")) do
+    if image:match("%.png$") then
+        local atlas_name = string.sub(image, 0, #image-4)
+        print(atlas_name)
+        SMODS.Atlas({ key="war_icons_"..atlas_name,        path=image,        px=34, py=34, atlas_table="ANIMATION_ATLAS", frames=21, force_pixel=false })
+    end
+end
+
 -- Static sprites shown in the lobby centre: the WR ambigram logo and the
 -- ace card that slots into the A position to complete the WAR ambigram.
 SMODS.Atlas({ key="lobby_title", path="lobby_title.png", px=379, py=253 })
@@ -548,9 +557,6 @@ SMODS.Atlas({ key="war_socials", path="mod_socials.png", px=25, py=28 })
 -- texture_scaling 2 it otherwise builds a 2x canvas through a smooth shader,
 -- which is what turned every icon soft. Nearest sampling keeps the 34px art
 -- as hard pixels at whatever the UI draws them at.
-SMODS.Atlas({ key="war_icons_free",        path="icons_free.png",        px=34, py=34, atlas_table="ANIMATION_ATLAS", frames=21, force_pixel=false })
-SMODS.Atlas({ key="war_icons_achievement", path="icons_achievement.png", px=34, py=34, atlas_table="ANIMATION_ATLAS", frames=21, force_pixel=false })
-SMODS.Atlas({ key="war_icons_special",     path="icons_special.png",     px=34, py=34, atlas_table="ANIMATION_ATLAS", frames=21, force_pixel=false })
 SMODS.Atlas({ key="war_icons_locked",      path="locked_icon.png",       px=34, py=34, atlas_table="ANIMATION_ATLAS", frames=21, force_pixel=false })
 
 -- Full IEEE 754 double precision for wire transmission: any score Balatro can
